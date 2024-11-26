@@ -13,7 +13,7 @@ export default async function HeaderRight() {
       </div>
       <div className="flex gap-2">
         <Button asChild size="sm" variant={"outline"}>
-          <Link prefetch={false} target="_blank" href="https://atlas.box/blog/siwa">
+          <Link prefetch={false} target="_blank" href="https://atlas.box/help/article/building-on-algorand">
             Learn More{" "}
             <IconExternalLink className="ml-2 w-4 h-4 flex-shrink-0" />
           </Link>

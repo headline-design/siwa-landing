@@ -26,7 +26,7 @@ export default async function Index() {
                 SIWA into your projects.
               </p>
               <Link
-                href="/introduction"
+                href="https://docs.siwa.org"
                 className="inline-flex items-center text-primary hover:underline"
               >
                 Explore docs
@@ -41,7 +41,7 @@ export default async function Index() {
                 SIWA ecosystem.
               </p>
               <a
-                href="https://github.com/algorand/siwa"
+                href="https://github.com/headline-design/avmkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center text-primary hover:underline"
@@ -60,7 +60,7 @@ export default async function Index() {
             </p>
             <Button variant={"default"} asChild>
             <Link
-              href="/quickstart"
+              href="https://docs.siwa.org/quick-start"
             >
               Quickstart Guide
               <ArrowRight className="ml-2 w-4 h-4" />
