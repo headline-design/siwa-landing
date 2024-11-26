@@ -1,0 +1,74 @@
+import Hero from "@/components/hero";
+import { Button } from "@/components/ui/button";
+import { IconBookOpen } from "@/icons/book-open";
+import { IconGithub } from "@/icons/github";
+import {
+  ArrowRight,
+  BookOpen,
+  Github,
+  Users,
+} from "lucide-react";
+import Link from "next/link";
+
+export default async function Index() {
+  return (
+    <>
+      <Hero />
+      {/* Main content */}
+      <main className="flex-1 overflow-y-auto">
+        <div className="sm:px-8 sm:py-6">
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <div className="border border-border rounded-lg p-6 bg-card">
+              <IconBookOpen className="w-8 h-8 text-primary mb-4" />
+              <h2 className="text-2xl font-semibold mb-2">Documentation</h2>
+              <p className="text-muted-foreground mb-4">
+                Comprehensive guides and API references to help you integrate
+                SIWA into your projects.
+              </p>
+              <Link
+                href="/introduction"
+                className="inline-flex items-center text-primary hover:underline"
+              >
+                Explore docs
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
+            </div>
+            <div className="border border-border rounded-lg p-6 bg-card">
+              <IconGithub className="w-8 h-8 text-primary mb-4" />
+              <h2 className="text-2xl font-semibold mb-2">GitHub</h2>
+              <p className="text-muted-foreground mb-4">
+                Check out our open-source repositories and contribute to the
+                SIWA ecosystem.
+              </p>
+              <a
+                href="https://github.com/algorand/siwa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-primary hover:underline"
+              >
+                View on GitHub
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div className="bg-secondary border border-border rounded-lg p-6 mb-12">
+            <h2 className="text-2xl font-semibold mb-4">Getting Started</h2>
+            <p className="text-muted-foreground mb-4">
+              Ready to implement SIWA in your project? Follow our quickstart
+              guide to get up and running in minutes.
+            </p>
+            <Button variant={"default"} asChild>
+            <Link
+              href="/quickstart"
+            >
+              Quickstart Guide
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+            </Button>
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}
