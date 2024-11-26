@@ -4,9 +4,6 @@ import { IconBookOpen } from "@/icons/book-open";
 import { IconGithub } from "@/icons/github";
 import {
   ArrowRight,
-  BookOpen,
-  Github,
-  Users,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -60,7 +57,7 @@ export default async function Index() {
             </p>
             <Button variant={"default"} asChild>
             <Link
-              href="https://docs.siwa.org/quick-start"
+              href="https://docs.siwa.org/sign-in-with-algorand/quickstart-guide"
             >
               Quickstart Guide
               <ArrowRight className="ml-2 w-4 h-4" />
