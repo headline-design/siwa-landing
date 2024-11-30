@@ -19,11 +19,25 @@ const config = {
     },
     extend: {
       colors: {
-        border: "hsl(var(--border))",
+        border: {
+          DEFAULT: "hsl(var(--border))",
+          strong: "hsl(var(--border-strong))",
+          stronger: "hsl(var(--border-stronger))",
+        },
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        foreground: {
+          DEFAULT: "hsl(var(--foreground))",
+          light: "hsl(var(--foreground-light))",
+          lighter: "hsl(var(--foreground-lighter))",
+          dark: "hsl(var(--foreground-dark))",
+        },
+        surface: {
+          75: "hsl(var(--background-surface-75))",
+          100: "hsl(var(--background-surface-100))",
+          200: "hsl(var(--background-surface-200))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

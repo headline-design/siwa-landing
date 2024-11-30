@@ -5,6 +5,7 @@ import { GeistSans } from "geist/font/sans";
 import { ThemeProvider } from "next-themes";
 import Link from "next/link";
 import "./globals.css";
+import { TemplatesSection } from "@/components/templates-section";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://siwa.org`
@@ -35,19 +36,28 @@ export default function RootLayout({
               <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
                 <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                   <div className="flex sm:gap-5 justify-between sm:justify-start w-full sm:w-auto items-center font-semibold">
-                    <Link href={"/"}><span className="hidden sm:flex">Sign-In with Algorand</span> <span className="flex sm:hidden text-2xl">SIWA</span></Link>
+                    <Link href={"/"}>
+                      <span className="hidden sm:flex">
+                        Sign-In with Algorand
+                      </span>{" "}
+                      <span className="flex sm:hidden text-2xl">SIWA</span>
+                    </Link>
                     <div className="flex items-center gap-2">
                       <DeployButton />
                     </div>
                   </div>
-                <HeaderRight />
+                  <HeaderRight />
                 </div>
               </nav>
               <div className="flex flex-col gap-20 max-w-5xl p-5">
                 {children}
               </div>
+              {/* Templates Section */}
 
-              <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
+
+            </div>
+            <TemplatesSection />
+              <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16 mt-32">
                 <p>
                   Powered by{" "}
                   <a
@@ -56,13 +66,13 @@ export default function RootLayout({
                     className="font-bold hover:underline"
                     rel="noreferrer"
                   >
-                   HEADLINE
+                    HEADLINE
                   </a>
                 </p>
                 <ThemeSwitcher />
               </footer>
-            </div>
           </main>
+
         </ThemeProvider>
       </body>
     </html>

@@ -2,9 +2,8 @@ import Hero from "@/components/hero";
 import { Button } from "@/components/ui/button";
 import { IconBookOpen } from "@/icons/book-open";
 import { IconGithub } from "@/icons/github";
-import {
-  ArrowRight,
-} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
 
 export default async function Index() {
@@ -15,7 +14,7 @@ export default async function Index() {
       <main className="flex-1 overflow-y-auto">
         <div className="sm:px-8 sm:py-6">
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="border border-border rounded-lg p-6 bg-card">
+            <div className="border border-border rounded-lg p-6 bg-surface-75">
               <IconBookOpen className="w-8 h-8 text-primary mb-4" />
               <h2 className="text-2xl font-semibold mb-2">Documentation</h2>
               <p className="text-muted-foreground mb-4">
@@ -30,7 +29,7 @@ export default async function Index() {
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </div>
-            <div className="border border-border rounded-lg p-6 bg-card">
+            <div className="border border-border rounded-lg p-6 bg-surface-75">
               <IconGithub className="w-8 h-8 text-primary mb-4" />
               <h2 className="text-2xl font-semibold mb-2">GitHub</h2>
               <p className="text-muted-foreground mb-4">
@@ -49,23 +48,23 @@ export default async function Index() {
             </div>
           </div>
 
-          <div className="bg-secondary border border-border rounded-lg p-6 mb-12">
+          <div className="bg-surface-75 border border-border rounded-lg p-6 mb-12">
             <h2 className="text-2xl font-semibold mb-4">Getting Started</h2>
             <p className="text-muted-foreground mb-4">
               Ready to implement SIWA in your project? Follow our quickstart
               guide to get up and running in minutes.
             </p>
             <Button variant={"default"} asChild>
-            <Link
-              href="https://docs.siwa.org/sign-in-with-algorand/quickstart-guide"
-            >
-              Quickstart Guide
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Link>
+              <Link href="https://docs.siwa.org/sign-in-with-algorand/quickstart-guide">
+                Quickstart Guide
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
             </Button>
           </div>
+
         </div>
       </main>
+
     </>
   );
 }
