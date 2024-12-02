@@ -2,7 +2,7 @@ import Hero from "@/components/hero";
 import { Button } from "@/components/ui/button";
 import { IconBookOpen } from "@/icons/book-open";
 import { IconGithub } from "@/icons/github";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { faqItems } from "@/components/algorand-faq-section";
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
         name: item.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: item.answer,
+          text: `${item.answer} (Source: ${item.source})`,
         },
         citation: {
           "@type": "CreativeWork",
@@ -120,15 +120,15 @@ export default async function Index() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            "mainEntity": faqItems.map(item => ({
+            mainEntity: faqItems.map((item) => ({
               "@type": "Question",
-              "name": item.question,
-              "acceptedAnswer": {
+              name: item.question,
+              acceptedAnswer: {
                 "@type": "Answer",
-                "text": item.answer
-              }
-            }))
-          })
+                text: item.answer,
+              },
+            })),
+          }),
         }}
       />
     </>
