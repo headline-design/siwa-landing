@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     title: "SIWA | Sign-In with Algorand",
     description:
       "Discover the power of Algorand and Algorand Unified Auth for secure, scalable blockchain solutions. Learn how Algorand's innovative technology is revolutionizing decentralized applications.",
+    type: "website",
+    url: "https://siwa.org",
     images: [{ url: "/opengraph-image.png" }],
   },
   alternates: {
@@ -29,9 +31,13 @@ export const metadata: Metadata = {
     "Pure Proof-of-Stake",
     "staking",
     "governance",
+    "ETF",
+    "CBDC",
+    "Ethereum comparison",
+    "environmental impact",
+    "interoperability",
   ],
   other: {
-    "google-site-verification": "your-verification-code",
     structured_data: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -108,6 +114,23 @@ export default async function Index() {
           </div>
         </div>
       </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faqItems.map(item => ({
+              "@type": "Question",
+              "name": item.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.answer
+              }
+            }))
+          })
+        }}
+      />
     </>
   );
 }
