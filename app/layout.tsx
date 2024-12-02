@@ -8,6 +8,9 @@ import "./globals.css";
 import { TemplatesSection } from "@/components/templates-section";
 import { AlgorandInfoSection } from "@/components/algorand-info-section";
 import { AlgorandFAQSection } from "@/components/algorand-faq-section";
+import { Tweet as TweetProps } from "react-tweet/api"
+import TwitterVideoGallerySection from "@/components/twitter-video-section";
+import { getAndCacheTweet } from "@/lib/twitter";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://siwa.org`
@@ -28,11 +31,20 @@ export const metadata = {
     "Algorand, Algorand Auth, blockchain, cryptocurrency, decentralized applications, smart contracts, SIWA",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const tweetIds = [
+  "1863664942039089163",
+]
+
+export default async function HomePage({ children }) {
+
+  // add customThumb to tweet data
+
+  const tweetsData = (await Promise.all(tweetIds.map((id) => getAndCacheTweet(id)))).filter(
+    (t) => t,
+
+
+  ) as TweetProps[]
+
   return (
     <html lang="en" className={GeistSans.className} suppressHydrationWarning>
       <body className="bg-background text-foreground">
@@ -67,7 +79,9 @@ export default function RootLayout({
 
 
             </div>
+
             <TemplatesSection />
+            <TwitterVideoGallerySection tweets={tweetsData} />
             <AlgorandInfoSection />
             <AlgorandFAQSection />
             <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16 mt-32">
