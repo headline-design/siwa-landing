@@ -2,9 +2,54 @@ import Hero from "@/components/hero";
 import { Button } from "@/components/ui/button";
 import { IconBookOpen } from "@/icons/book-open";
 import { IconGithub } from "@/icons/github";
-import { cn } from "@/lib/utils";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { Metadata } from "next";
 import Link from "next/link";
+import { faqItems } from "@/components/algorand-faq-section";
+
+export const metadata: Metadata = {
+  title: "SIWA | Sign-In with Algorand",
+  description:
+    "Discover the power of Algorand and Algorand Unified Auth for secure, scalable blockchain solutions. Learn how Algorand's innovative technology is revolutionizing decentralized applications.",
+  openGraph: {
+    title: "SIWA | Sign-In with Algorand",
+    description:
+      "Discover the power of Algorand and Algorand Unified Auth for secure, scalable blockchain solutions. Learn how Algorand's innovative technology is revolutionizing decentralized applications.",
+    images: [{ url: "/opengraph-image.png" }],
+  },
+  alternates: {
+    canonical: "https://siwa.org",
+  },
+  keywords: [
+    "Algorand",
+    "blockchain",
+    "cryptocurrency",
+    "smart contracts",
+    "ASA",
+    "Pure Proof-of-Stake",
+    "staking",
+    "governance",
+  ],
+  other: {
+    "google-site-verification": "your-verification-code",
+    structured_data: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+        citation: {
+          "@type": "CreativeWork",
+          url: item.source,
+        },
+      })),
+    }),
+  },
+};
 
 export default async function Index() {
   return (
@@ -61,10 +106,8 @@ export default async function Index() {
               </Link>
             </Button>
           </div>
-
         </div>
       </main>
-
     </>
   );
 }

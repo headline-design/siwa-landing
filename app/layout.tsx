@@ -6,6 +6,8 @@ import { ThemeProvider } from "next-themes";
 import Link from "next/link";
 import "./globals.css";
 import { TemplatesSection } from "@/components/templates-section";
+import { AlgorandInfoSection } from "@/components/algorand-info-section";
+import { AlgorandFAQSection } from "@/components/algorand-faq-section";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://siwa.org`
@@ -13,8 +15,17 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "SIWA",
-  description: "Sign-In with Algorand",
+  title: "SIWA | Sign-In with Algorand",
+  description:
+    "Discover the power of Algorand and Algorand Unified Auth for secure, scalable blockchain solutions. Learn how Algorand's innovative technology is revolutionizing decentralized applications.",
+  openGraph: {
+    title: "SIWA | Sign-In with Algorand",
+    description:
+      "Discover the power of Algorand and Algorand Unified Auth for secure, scalable blockchain solutions. Learn how Algorand's innovative technology is revolutionizing decentralized applications.",
+    images: [{ url: "/opengraph-image.png" }],
+  },
+  keywords:
+    "Algorand, Algorand Auth, blockchain, cryptocurrency, decentralized applications, smart contracts, SIWA",
 };
 
 export default function RootLayout({
@@ -57,22 +68,23 @@ export default function RootLayout({
 
             </div>
             <TemplatesSection />
-              <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16 mt-32">
-                <p>
-                  Powered by{" "}
-                  <a
-                    href="https://github.com/headline-design"
-                    target="_blank"
-                    className="font-bold hover:underline"
-                    rel="noreferrer"
-                  >
-                    HEADLINE
-                  </a>
-                </p>
-                <ThemeSwitcher />
-              </footer>
+            <AlgorandInfoSection />
+            <AlgorandFAQSection />
+            <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16 mt-32">
+              <p>
+                Powered by{" "}
+                <a
+                  href="https://github.com/headline-design"
+                  target="_blank"
+                  className="font-bold hover:underline"
+                  rel="noreferrer"
+                >
+                  HEADLINE
+                </a>
+              </p>
+              <ThemeSwitcher />
+            </footer>
           </main>
-
         </ThemeProvider>
       </body>
     </html>
